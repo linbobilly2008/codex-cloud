@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <title>信息录入编辑表单11 - 纯 HTML 版</title>
+  <style>
+    :root {
+      --bg: #f9fafb;
+      --panel: #ffffff;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #4b4cf5;
+      --primary-dark: #3d3ec4;
+      --primary-soft: #eef2ff;
+      --danger: #ef4444;
+      --soft: #f3f4f6;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --radius: 8px;
+      --field-radius: 4px;
+      --font: "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      height: 48px;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.02);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(135deg, #915eff 0%, #4b4cf5 100%);
+    }
+
+    .divider {
+      width: 1px;
+      height: 24px;
+      background: var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 16px;
+    }
+
+    .nav button {
+      border: 0;
+      height: 48px;
+      padding: 0 16px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: color 120ms ease, background-color 120ms ease;
+    }
+
+    .nav button:hover {
+      color: #374151;
+    }
+
+    .nav button.active {
+      color: #fff;
+      background: linear-gradient(135deg, #915eff 0%, #4b4cf5 100%);
+    }
+
+    .page {
+      padding: 24px 40px 40px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .page-head h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .page-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card {
+      margin-top: 24px;
+      padding: 24px;
+      background: var(--panel);
+      border-radius: var(--radius);
+      border: 1px solid rgba(229, 231, 235, 0.88);
+      box-shadow: var(--shadow);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 32px;
+    }
+
+    .field {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      width: 160px;
+      padding-top: 10px;
+      flex-shrink: 0;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .required {
+      color: var(--danger);
+    }
+
+    .control {
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      min-height: 38px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--field-radius);
+      outline: none;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(75, 76, 245, 0.12);
+    }
+
+    input[readonly] {
+      background: var(--bg);
+      border-color: var(--line);
+    }
+
+    input:disabled,
+    select:disabled,
+    textarea:disabled {
+      background: var(--soft);
+      color: #9ca3af;
+      border-color: var(--line);
+    }
+
+    .error {
+      margin-top: 4px;
+      color: var(--danger);
+      font-size: 12px;
+    }
+
+    .hint {
+      margin-top: 4px;
+      color: #9ca3af;
+      font-size: 12px;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      min-height: 38px;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    .radio-group label,
+    .switch-row label {
+      width: auto;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .radio-group input[type="radio"],
+    .switch-row input[type="checkbox"] {
+      accent-color: var(--primary);
+    }
+
+    .switch-row {
+      padding-top: 8px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      text-align: left;
+    }
+
+    th {
+      font-weight: 500;
+      color: var(--muted);
+      background: var(--bg);
+      white-space: nowrap;
+      font-size: 13px;
+    }
+
+    .table-input {
+      min-height: 32px;
+      padding: 6px 8px;
+      font-size: 13px;
+      border-radius: 4px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .icon-btn,
+    .btn {
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      color: var(--muted);
+    }
+
+    .icon-btn:hover {
+      background: #f3f4f6;
+    }
+
+    .icon-btn.edit:hover {
+      color: var(--primary);
+    }
+
+    .icon-btn.delete:hover {
+      color: var(--danger);
+    }
+
+    .btn {
+      height: 36px;
+      padding: 0 16px;
+      border-color: var(--line-strong);
+      background: #fff;
+      color: #374151;
+      font-size: 14px;
+      font-weight: 500;
+      transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+    }
+
+    .btn:hover {
+      background: var(--bg);
+      border-color: #9ca3af;
+    }
+
+    .btn.primary {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(75, 76, 245, 0.2);
+    }
+
+    .footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    @media (max-width: 1100px) {
+      .page { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        height: auto;
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .nav {
+        margin-left: 0;
+        flex-wrap: wrap;
+      }
+
+      .field {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field label {
+        width: auto;
+        padding-top: 0;
+      }
+
+      th, td {
+        padding: 10px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="logo-wrap">
+      <div class="logo">采</div>
+      <div class="divider"></div>
+    </div>
+    <div class="nav">
+      <button class="active" type="button">采购管理</button>
+      <button type="button">库存管理</button>
+      <button type="button">财务管理</button>
+      <button type="button">系统设置</button>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="container">
+      <div class="page-head">
+        <h1>采购申请单</h1>
+        <p>填写采购申请信息，提交后将进入审批流程</p>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>基础信息</h2>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label><span class="required">*</span> 申请单编号</label>
+            <div class="control">
+              <input id="orderNumber" type="text" readonly />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span class="required">*</span> 申请标题</label>
+            <div class="control">
+              <input id="title" type="text" placeholder="请输入申请标题" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span class="required">*</span> 申请人</label>
+            <div class="control">
+              <input id="applicant" type="text" placeholder="请输入申请人" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span class="required">*</span> 申请部门</label>
+            <div class="control">
+              <input id="department" type="text" placeholder="请输入申请部门" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label><span class="required">*</span> 申请日期</label>
+            <div class="control">
+              <input id="applicationDate" type="date" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>需求日期</label>
+            <div class="control">
+              <input id="requirementDate" type="date" />
+              <div id="requirementDateError" class="error"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>采购类型</label>
+            <div class="control radio-group" id="purchaseTypeGroup">
+              <label><input type="radio" name="purchaseType" value="物料" /> 物料</label>
+              <label><input type="radio" name="purchaseType" value="服务" /> 服务</label>
+              <label><input type="radio" name="purchaseType" value="资产" /> 资产</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>采购方式</label>
+            <div class="control radio-group" id="purchaseMethodGroup">
+              <label><input type="radio" name="purchaseMethod" value="询价" /> 询价</label>
+              <label><input type="radio" name="purchaseMethod" value="比价" /> 比价</label>
+              <label><input type="radio" name="purchaseMethod" value="招标" /> 招标</label>
+              <label><input type="radio" name="purchaseMethod" value="直接采购" /> 直接采购</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>预算金额</label>
+            <div class="control">
+              <input id="budgetAmount" type="text" placeholder="请输入预算金额" />
+              <div id="budgetAmountError" class="error"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>币种</label>
+            <div class="control">
+              <select id="currency">
+                <option value="CNY">人民币（CNY）</option>
+                <option value="USD">美元（USD）</option>
+                <option value="EUR">欧元（EUR）</option>
+                <option value="JPY">日元（JPY）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>是否紧急</label>
+            <div class="control switch-row">
+              <label><input id="isUrgent" type="checkbox" /> 紧急采购</label>
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>申请说明</label>
+            <div class="control">
+              <textarea id="description" placeholder="请输入申请说明" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>采购明细</h2>
+          <button class="btn" id="addItemBtn" type="button">添加明细</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>物品名称</th>
+                <th>规格型号</th>
+                <th>数量</th>
+                <th>单位</th>
+                <th>预估单价</th>
+                <th>预估金额</th>
+                <th>需求说明</th>
+                <th style="width: 100px; text-align: center;">操作</th>
+              </tr>
+            </thead>
+            <tbody id="purchaseItemsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>供应商与交付信息</h2>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>推荐供应商</label>
+            <div class="control">
+              <input id="recommendedSupplier" type="text" placeholder="请输入推荐供应商" />
+              <div id="supplierDisabledHint" class="hint"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>是否指定供应商</label>
+            <div class="control switch-row">
+              <label><input id="isDesignatedSupplier" type="checkbox" /> 指定供应商</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="supplierContactLabel">供应商联系人</label>
+            <div class="control">
+              <input id="supplierContact" type="text" placeholder="请输入联系人" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label id="contactPhoneLabel">联系电话</label>
+            <div class="control">
+              <input id="contactPhone" type="text" placeholder="请输入11位手机号" />
+              <div id="contactPhoneError" class="error"></div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>交付方式</label>
+            <div class="control radio-group" id="deliveryMethodGroup">
+              <label><input type="radio" name="deliveryMethod" value="送货" /> 送货</label>
+              <label><input type="radio" name="deliveryMethod" value="自提" /> 自提</label>
+              <label><input type="radio" name="deliveryMethod" value="其他" /> 其他</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>交付地址</label>
+            <div class="control">
+              <input id="deliveryAddress" type="text" placeholder="请输入交付地址" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label>期望交付日期</label>
+            <div class="control">
+              <input id="expectedDeliveryDate" type="date" />
+            </div>
+          </div>
+
+          <div class="field full">
+            <label>交付备注</label>
+            <div class="control">
+              <textarea id="deliveryNote" placeholder="请输入交付备注" rows="4"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="footer-actions">
+          <button class="btn" type="button">取消</button>
+          <button class="btn" type="button">保存草稿</button>
+          <button class="btn primary" type="button">提交审批</button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const formData = {
+      orderNumber: "PR-2026-0317-001",
+      title: "",
+      applicant: "",
+      department: "",
+      applicationDate: "",
+      requirementDate: "",
+      purchaseType: "物料",
+      purchaseMethod: "询价",
+      budgetAmount: "",
+      currency: "CNY",
+      isUrgent: false,
+      description: "",
+      recommendedSupplier: "",
+      isDesignatedSupplier: false,
+      supplierContact: "",
+      contactPhone: "",
+      deliveryMethod: "送货",
+      deliveryAddress: "",
+      expectedDeliveryDate: "",
+      deliveryNote: ""
+    };
+
+    let purchaseItems = [
+      { id: 1, name: "", model: "", quantity: "", unit: "", unitPrice: "", amount: "", note: "" }
+    ];
+
+    const refs = {
+      orderNumber: document.getElementById("orderNumber"),
+      title: document.getElementById("title"),
+      applicant: document.getElementById("applicant"),
+      department: document.getElementById("department"),
+      applicationDate: document.getElementById("applicationDate"),
+      requirementDate: document.getElementById("requirementDate"),
+      budgetAmount: document.getElementById("budgetAmount"),
+      currency: document.getElementById("currency"),
+      isUrgent: document.getElementById("isUrgent"),
+      description: document.getElementById("description"),
+      recommendedSupplier: document.getElementById("recommendedSupplier"),
+      isDesignatedSupplier: document.getElementById("isDesignatedSupplier"),
+      supplierContact: document.getElementById("supplierContact"),
+      contactPhone: document.getElementById("contactPhone"),
+      deliveryAddress: document.getElementById("deliveryAddress"),
+      expectedDeliveryDate: document.getElementById("expectedDeliveryDate"),
+      deliveryNote: document.getElementById("deliveryNote"),
+      purchaseItemsBody: document.getElementById("purchaseItemsBody"),
+      supplierDisabledHint: document.getElementById("supplierDisabledHint"),
+      supplierContactLabel: document.getElementById("supplierContactLabel"),
+      contactPhoneLabel: document.getElementById("contactPhoneLabel"),
+      budgetAmountError: document.getElementById("budgetAmountError"),
+      contactPhoneError: document.getElementById("contactPhoneError"),
+      requirementDateError: document.getElementById("requirementDateError")
+    };
+
+    function validateBudgetAmount(value) {
+      if (value && isNaN(Number(value))) return "请输入有效数字";
+      return "";
+    }
+
+    function validateContactPhone(value) {
+      if (value && !/^\d{11}$/.test(value)) return "请输入11位手机号";
+      return "";
+    }
+
+    function validateRequirementDate(requirementDate, applicationDate) {
+      if (requirementDate && applicationDate && new Date(requirementDate) < new Date(applicationDate)) {
+        return "需求日期不能早于申请日期";
+      }
+      return "";
+    }
+
+    function setRadioGroup(name, value) {
+      document.querySelectorAll('input[name="' + name + '"]').forEach((input) => {
+        input.checked = input.value === value;
+      });
+    }
+
+    function setError(ref, message) {
+      ref.textContent = message || "";
+    }
+
+    function syncFieldState() {
+      const isSupplierContactRequired = formData.isDesignatedSupplier;
+      const isSupplierDisabled = formData.purchaseMethod === "招标";
+
+      refs.recommendedSupplier.disabled = isSupplierDisabled;
+      refs.supplierDisabledHint.textContent = isSupplierDisabled ? "招标模式下此字段已禁用" : "";
+
+      refs.supplierContactLabel.innerHTML = (isSupplierContactRequired ? '<span class="required">*</span> ' : '') + "供应商联系人";
+      refs.contactPhoneLabel.innerHTML = (isSupplierContactRequired ? '<span class="required">*</span> ' : '') + "联系电话";
+
+      refs.supplierContact.style.backgroundColor = isSupplierContactRequired ? "#F3F4F6" : "";
+      refs.contactPhone.style.backgroundColor = isSupplierContactRequired ? "#F3F4F6" : "";
+    }
+
+    function handleChange(field, value) {
+      formData[field] = value;
+
+      if (field === "budgetAmount") {
+        setError(refs.budgetAmountError, validateBudgetAmount(value));
+      } else if (field === "contactPhone") {
+        setError(refs.contactPhoneError, validateContactPhone(value));
+      } else if (field === "requirementDate") {
+        setError(refs.requirementDateError, validateRequirementDate(value, formData.applicationDate));
+      } else if (field === "applicationDate") {
+        setError(refs.requirementDateError, validateRequirementDate(formData.requirementDate, value));
+      }
+
+      syncFieldState();
+      renderPurchaseItems();
+    }
+
+    function addPurchaseItem() {
+      purchaseItems.push({
+        id: Date.now(),
+        name: "",
+        model: "",
+        quantity: "",
+        unit: "",
+        unitPrice: "",
+        amount: "",
+        note: ""
+      });
+      renderPurchaseItems();
+    }
+
+    function deletePurchaseItem(id) {
+      purchaseItems = purchaseItems.filter((item) => item.id !== id);
+      renderPurchaseItems();
+    }
+
+    function updatePurchaseItem(id, field, value) {
+      purchaseItems = purchaseItems.map((item) => {
+        if (item.id !== id) return item;
+        const updated = { ...item, [field]: value };
+        if (field === "quantity" || field === "unitPrice") {
+          const qty = Number(updated.quantity) || 0;
+          const price = Number(updated.unitPrice) || 0;
+          updated.amount = qty && price ? (qty * price).toFixed(2) : (qty * price ? String(qty * price) : "");
+        }
+        return updated;
+      });
+      renderPurchaseItems();
+    }
+
+    function renderPurchaseItems() {
+      refs.purchaseItemsBody.innerHTML = "";
+
+      purchaseItems.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><input class="table-input" type="text" placeholder="${formData.purchaseType === "物料" ? "请输入物料编码/名称" : "请输入物品名称"}" value="${escapeHtml(item.name)}" data-id="${item.id}" data-field="name"></td>
+          <td><input class="table-input" type="text" placeholder="规格型号" value="${escapeHtml(item.model)}" data-id="${item.id}" data-field="model"></td>
+          <td><input class="table-input" type="number" placeholder="数量" value="${escapeHtml(item.quantity)}" data-id="${item.id}" data-field="quantity"></td>
+          <td><input class="table-input" type="text" placeholder="单位" value="${escapeHtml(item.unit)}" data-id="${item.id}" data-field="unit"></td>
+          <td><input class="table-input" type="number" placeholder="单价" value="${escapeHtml(item.unitPrice)}" data-id="${item.id}" data-field="unitPrice"></td>
+          <td><input class="table-input" type="text" readonly value="${escapeHtml(item.amount)}"></td>
+          <td><input class="table-input" type="text" placeholder="需求说明" value="${escapeHtml(item.note)}" data-id="${item.id}" data-field="note"></td>
+          <td>
+            <div class="actions">
+              <button class="icon-btn edit" type="button" title="编辑">✎</button>
+              <button class="icon-btn delete delete-btn" type="button" title="删除" data-id="${item.id}">🗑</button>
+            </div>
+          </td>
+        `;
+        refs.purchaseItemsBody.appendChild(tr);
+      });
+
+      refs.purchaseItemsBody.querySelectorAll("input[data-id]").forEach((input) => {
+        input.addEventListener("input", (event) => {
+          const target = event.currentTarget;
+          updatePurchaseItem(Number(target.dataset.id), target.dataset.field, target.value);
+        });
+      });
+
+      refs.purchaseItemsBody.querySelectorAll(".delete-btn").forEach((button) => {
+        button.addEventListener("click", () => deletePurchaseItem(Number(button.dataset.id)));
+      });
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function init() {
+      refs.orderNumber.value = formData.orderNumber;
+      refs.title.value = formData.title;
+      refs.applicant.value = formData.applicant;
+      refs.department.value = formData.department;
+      refs.applicationDate.value = formData.applicationDate;
+      refs.requirementDate.value = formData.requirementDate;
+      refs.budgetAmount.value = formData.budgetAmount;
+      refs.currency.value = formData.currency;
+      refs.isUrgent.checked = formData.isUrgent;
+      refs.description.value = formData.description;
+      refs.recommendedSupplier.value = formData.recommendedSupplier;
+      refs.isDesignatedSupplier.checked = formData.isDesignatedSupplier;
+      refs.supplierContact.value = formData.supplierContact;
+      refs.contactPhone.value = formData.contactPhone;
+      refs.deliveryAddress.value = formData.deliveryAddress;
+      refs.expectedDeliveryDate.value = formData.expectedDeliveryDate;
+      refs.deliveryNote.value = formData.deliveryNote;
+
+      setRadioGroup("purchaseType", formData.purchaseType);
+      setRadioGroup("purchaseMethod", formData.purchaseMethod);
+      setRadioGroup("deliveryMethod", formData.deliveryMethod);
+
+      refs.title.addEventListener("input", (e) => handleChange("title", e.target.value));
+      refs.applicant.addEventListener("input", (e) => handleChange("applicant", e.target.value));
+      refs.department.addEventListener("input", (e) => handleChange("department", e.target.value));
+      refs.applicationDate.addEventListener("change", (e) => handleChange("applicationDate", e.target.value));
+      refs.requirementDate.addEventListener("change", (e) => handleChange("requirementDate", e.target.value));
+      refs.budgetAmount.addEventListener("input", (e) => handleChange("budgetAmount", e.target.value));
+      refs.currency.addEventListener("change", (e) => handleChange("currency", e.target.value));
+      refs.isUrgent.addEventListener("change", (e) => handleChange("isUrgent", e.target.checked));
+      refs.description.addEventListener("input", (e) => handleChange("description", e.target.value));
+      refs.recommendedSupplier.addEventListener("input", (e) => handleChange("recommendedSupplier", e.target.value));
+      refs.isDesignatedSupplier.addEventListener("change", (e) => handleChange("isDesignatedSupplier", e.target.checked));
+      refs.supplierContact.addEventListener("input", (e) => handleChange("supplierContact", e.target.value));
+      refs.contactPhone.addEventListener("input", (e) => handleChange("contactPhone", e.target.value));
+      refs.deliveryAddress.addEventListener("input", (e) => handleChange("deliveryAddress", e.target.value));
+      refs.expectedDeliveryDate.addEventListener("change", (e) => handleChange("expectedDeliveryDate", e.target.value));
+      refs.deliveryNote.addEventListener("input", (e) => handleChange("deliveryNote", e.target.value));
+
+      document.querySelectorAll('input[name="purchaseType"]').forEach((input) => {
+        input.addEventListener("change", (e) => handleChange("purchaseType", e.target.value));
+      });
+      document.querySelectorAll('input[name="purchaseMethod"]').forEach((input) => {
+        input.addEventListener("change", (e) => handleChange("purchaseMethod", e.target.value));
+      });
+      document.querySelectorAll('input[name="deliveryMethod"]').forEach((input) => {
+        input.addEventListener("change", (e) => handleChange("deliveryMethod", e.target.value));
+      });
+
+      document.getElementById("addItemBtn").addEventListener("click", addPurchaseItem);
+
+      syncFieldState();
+      renderPurchaseItems();
+    }
+
+    init();
+  </script>
+</body>
+</html>

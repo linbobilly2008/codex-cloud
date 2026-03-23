@@ -1,0 +1,202 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Cascader render null or undefined without errors 1`] = `
+<Cascader>
+  <div
+    className="kd-cascader-picker kd-cascader-single"
+    tabIndex={0}
+  >
+    <div
+      className="kd-cascader-single-wrapper"
+    >
+      <Input
+        borderType="underline"
+        className="kd-cascader-picker-input"
+        placeholder="请选择"
+        readOnly={true}
+        suffix={
+          <Icon
+            className=""
+            type="arrow-down"
+          />
+        }
+        value={Array []}
+      >
+        <ClearableInput
+          borderType="underline"
+          className="kd-cascader-picker-input"
+          direction="ltr"
+          element={
+            <input
+              className="kd-input kd-input-size-middle kd-input-underline"
+              onBlur={[Function]}
+              onChange={[Function]}
+              onFocus={[Function]}
+              onKeyUp={[Function]}
+              placeholder="请选择"
+              readOnly={true}
+              type="text"
+              value={Array []}
+            />
+          }
+          focused={false}
+          handleReset={[Function]}
+          inputCount={null}
+          inputType="input"
+          placeholder="请选择"
+          prefixCls="kd-input"
+          readOnly={true}
+          size="middle"
+          suffix={
+            <Icon
+              className=""
+              type="arrow-down"
+            />
+          }
+          type="text"
+          value={Array []}
+        >
+          <span
+            className="kd-input-wrapper kd-input-wrapper-size-middle kd-input-wrapper-underline kd-cascader-picker-input"
+            onClick={[Function]}
+            onMouseEnter={[Function]}
+            onMouseLeave={[Function]}
+          >
+            <input
+              className="kd-input kd-input-size-middle kd-input-underline"
+              onBlur={[Function]}
+              onChange={[Function]}
+              onFocus={[Function]}
+              onKeyUp={[Function]}
+              placeholder="请选择"
+              readOnly={true}
+              style={null}
+              type="text"
+              value={Array []}
+            />
+            <span
+              className="kd-input-suffix"
+              onMouseDown={[Function]}
+            >
+              <Icon
+                className=""
+                type="arrow-down"
+              >
+                <i
+                  className="kdicon kdicon-arrow-down"
+                  onClick={[Function]}
+                  onMouseEnter={[Function]}
+                  onMouseLeave={[Function]}
+                  style={Object {}}
+                />
+              </Icon>
+            </span>
+          </span>
+        </ClearableInput>
+      </Input>
+      <span
+        className="kd-cascader-picker-label"
+      />
+    </div>
+  </div>
+</Cascader>
+`;
+
+exports[`Cascader renders correctly 1`] = `
+<div
+  class="kd-cascader-picker kd-cascader-single"
+  tabindex="0"
+>
+  <div
+    class="kd-cascader-single-wrapper"
+  >
+    <span
+      class="kd-input-wrapper kd-input-wrapper-size-middle kd-input-wrapper-underline kd-cascader-picker-input"
+    >
+      <input
+        class="kd-input kd-input-size-middle kd-input-underline"
+        placeholder="Please select"
+        readonly=""
+        type="text"
+        value=""
+      />
+      <span
+        class="kd-input-suffix"
+      >
+        <i
+          class="kdicon kdicon-arrow-down"
+        />
+      </span>
+    </span>
+    <span
+      class="kd-cascader-picker-label"
+    />
+  </div>
+</div>
+`;
+
+exports[`Cascader renders correctly 2`] = `
+<div
+  class="kd-cascader-picker kd-cascader-single"
+  tabindex="0"
+>
+  <div
+    class="kd-cascader-single-wrapper"
+  >
+    <span
+      class="kd-input-wrapper kd-input-wrapper-size-middle kd-input-wrapper-underline kd-cascader-picker-input"
+    >
+      <input
+        class="kd-input kd-input-size-middle kd-input-underline"
+        placeholder="Please select"
+        readonly=""
+        type="text"
+        value=""
+      />
+      <span
+        class="kd-input-suffix"
+      >
+        <i
+          class="kdicon kdicon-arrow-down"
+        />
+      </span>
+    </span>
+    <span
+      class="kd-cascader-picker-label"
+    />
+  </div>
+</div>
+`;
+
+exports[`Cascader renders correctly 3`] = `
+<div
+  class="kd-cascader-picker kd-cascader-single kd-cascader-bordered"
+  tabindex="0"
+>
+  <div
+    class="kd-cascader-single-wrapper"
+  >
+    <span
+      class="kd-input-wrapper kd-input-wrapper-size-middle kd-cascader-picker-input"
+    >
+      <input
+        class="kd-input kd-input-size-middle"
+        placeholder="Please select"
+        readonly=""
+        type="text"
+        value=""
+      />
+      <span
+        class="kd-input-suffix"
+      >
+        <i
+          class="kdicon kdicon-arrow-down"
+        />
+      </span>
+    </span>
+    <span
+      class="kd-cascader-picker-label"
+    />
+  </div>
+</div>
+`;

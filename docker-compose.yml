@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PROJECT_DIR: ${PROJECT_DIR:-kdesign-main}
+    container_name: playground_app
+    restart: unless-stopped
+    working_dir: /workspace/${PROJECT_DIR:-kdesign-main}
+    env_file:
+      - .env
+    ports:
+      - "${APP_PORT:-8000}:${CONTAINER_PORT:-8000}"
+    volumes:
+      - ./:/workspace
+      - node_modules_cache:/workspace/${PROJECT_DIR:-kdesign-main}/node_modules
+    # Replace this with your real start command
+    command: sh -c "if [ -f package.json ]; then ${APP_START_CMD:-npm start}; else echo 'Please set PROJECT_DIR / APP_START_CMD in .env'; tail -f /dev/null; fi"
+
+volumes:
+  node_modules_cache:

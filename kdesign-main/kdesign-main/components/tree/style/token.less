@@ -1,0 +1,37 @@
+@import '../../style/themes/token.less';
+
+@tree-prefix: '--@{kd-prefix}-c-tree';
+
+// color
+@tree-color-text: var(~'@{tree-prefix}-color-text', @color-text-primary);
+@tree-node-disabled-color: var(~'@{tree-prefix}-node-color-disabled', @color-disabled);
+@tree-node-disabled-border-color: var(~'@{tree-prefix}-node-color-border-disabled', @color-border-disabled);
+@tree-color-theme: var(~'@{tree-prefix}-color-theme', @color-theme);
+@tree-node-checked-bg-color: var(~'@{tree-prefix}-node-color-backgroung-checked', @color-theme-3);
+@tree-node-checked-text-color: var(~'@{tree-prefix}-node-color-text-checked', @color-theme);
+@tree-node-hover-bg-color: var(~'@{tree-prefix}-node-color-backgroung-hover', @color-hover);
+@tree-node-icon-color-text: var(~'@{tree-prefix}-node-icon-color-text', #666666);
+@tree-node-drag-over-border-color: var(~'@{tree-prefix}-node-drag-over-color-border', #5582f3);
+@tree-node-drag-over-color-background: var(~'@{tree-prefix}-node-drag-over-color-background', #E3EBFF);
+@tree-node-drag-line-border-color: var(~'@{tree-prefix}-node-drag-line-color-background', #276FF5);
+
+// sizing
+@tree-expand-icon-height: var(~'@{tree-prefix}-expand-icon-sizing-height', 16px);
+@tree-expand-icon-width: var(~'@{tree-prefix}-expand-icon-sizing-width', 16px);
+@tree-expand-icon-loading-height: var(~'@{tree-prefix}-expand-icon-loading-sizing-height', 16px);
+@tree-expand-icon-loading-width: var(~'@{tree-prefix}-expand-icon-loading-sizing-width', 16px);
+@tree-node-icon-height: var(~'@{tree-prefix}-node-icon-sizing-height', 16px);
+@tree-node-icon-width: var(~'@{tree-prefix}-node-icon-sizing-width', 16px);
+@tree-root-max-width: var(~'@{tree-prefix}-root-sizing-max-width');
+@tree-root-min-width: var(~'@{tree-prefix}-root-sizing-min-width');
+
+// spacing
+@tree-margin-left: var(~'@{tree-prefix}-spacing-margin-left', 0px);
+@tree-padding-vertical: var(~'@{tree-prefix}-spacing-padding-vertical', 3px);
+
+// font
+@tree-font-size: var(~'@{tree-prefix}-font-size', @font-size-small);
+@tree-node-icon-size: var(~'@{tree-prefix}-node-icon-font-size', 16px);
+
+// motion
+@tree-transition-duration: var(~'@{tree-prefix}-motion-duration', @duration-promptly);
